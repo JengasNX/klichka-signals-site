@@ -1,0 +1,13 @@
+{
+  "name": "klichka-signals-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KLICHKA SIGNALS — bilingual (RU/EN) AI trading signals website with accounts and a demo terminal",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node server.cjs"
+  }
+}
