@@ -1,0 +1,8 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY . .
+ENV PORT=8080
+ENV DATA_DIR=/data
+VOLUME ["/data"]
+EXPOSE 8080
+CMD ["node", "server.cjs"]

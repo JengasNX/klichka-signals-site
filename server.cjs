@@ -406,6 +406,10 @@ async function handleApi(req, res, pathname) {
 }
 
 /* ---------- static ---------- */
+function injectCloud(html) {
+  return html.toString("utf8").replace("window.KS_CLOUD = false", "window.KS_CLOUD = true");
+}
+
 function serveStatic(req, res, pathname) {
   let urlPath = pathname;
   if (urlPath === "/") urlPath = "/index.html";
@@ -432,10 +436,12 @@ function serveStatic(req, res, pathname) {
       }
       return fs.readFile(path.join(root, "index.html"), function (e2, html) {
         if (e2) { res.writeHead(404); return res.end("Not found"); }
+        html = injectCloud(html);
         res.writeHead(200, { "Content-Type": MIME[".html"], "Cache-Control": "no-cache" });
         res.end(html);
       });
     }
+    if (path.basename(file) === "index.html") data = injectCloud(data);
     const ext = path.extname(file).toLowerCase();
     const headers = {
       "Content-Type": MIME[ext] || "application/octet-stream",

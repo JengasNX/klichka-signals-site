@@ -130,13 +130,7 @@
 
   /* ---------- public API ---------- */
   async function init() {
-    if (location.protocol === "http:" || location.protocol === "https:") {
-      try {
-        var h = await fetch("/api/health", { credentials: "same-origin" });
-        var j = await h.json();
-        cloud = !!(j && j.ok && j.mode === "cloud");
-      } catch (e) { cloud = false; }
-    }
+    cloud = !!window.KS_CLOUD && (location.protocol === "http:" || location.protocol === "https:");
     if (cloud) {
       try {
         var me = await api("/api/auth/me");
